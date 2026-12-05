@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SỔ LIÊN LẠC SỐ – ĐƠN XIN NGHỈ HỌC (Phiên bản 3 - POST)</title>
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="theme-nhom4.css?v=16">
+  <style>
+    :root {
+      --emerald: #059669;
+      --teal: #0d9488;
+      --indigo: #4f46e5;
+      --bg-mesh: radial-gradient(at 0% 0%, #d1fae5 0px, transparent 50%),
+                 radial-gradient(at 100% 0%, #e0e7ff 0px, transparent 50%),
+                 radial-gradient(at 100% 100%, #fef3c7 0px, transparent 50%),
+                 #f8fafc;
+    }
+    body.nhom4 {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-mesh);
+      color: #0f172a;
+      margin: 0;
+      padding: 18px;
+      line-height: 1.5;
+    }
+    .thanh-cong-cu {
+      max-width: 820px; margin: 0 auto 12px;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(255,255,255,0.85); backdrop-filter: blur(12px);
+      padding: 10px 18px; border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    .thanh-cong-cu a { text-decoration: none; color: var(--emerald); font-weight: 700; }
+    .thanh-cong-cu button {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      color: #fff; border: none; padding: 8px 16px; border-radius: 10px;
+      font-weight: 600; cursor: pointer;
+    }
+    .dau-in { max-width: 820px; margin: 0 auto 8px; text-align: right; font-size: 13px; color: #475569; }
+    .wrap {
+      max-width: 820px; margin: 0 auto;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 28px 34px;
+      box-shadow: 0 25px 50px -12px rgba(5, 150, 105, 0.15);
+      border: 1px solid #fff;
+    }
+    .hero {
+      text-align: center;
+      padding: 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #0d9488 100%);
+      color: #fff;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 25px rgba(4, 120, 87, 0.25);
+    }
+    .hero span {
+      background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
+    }
+    .hero h2 { margin: 10px 0 4px; font-size: 24px; color: #fff; }
+    .hero p { margin: 0; font-size: 13.5px; color: #d1fae5; }
+
+    /* Hộp câu hỏi STEM 4 trụ cột giống mẫu của cô */
+    .cau-hoi-stem {
+      background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 16px;
+      padding: 16px 20px; margin-bottom: 18px;
+    }
+    .nhan-chq {
+      display: inline-block; background: #16a34a; color: #fff;
+      font-weight: 700; font-size: 12px; padding: 3px 10px; border-radius: 8px;
+    }
+    .chq { font-weight: 700; color: #14532d; margin: 8px 0 14px; font-size: 15px; }
+    .stem4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 700px) { .stem4 { grid-template-columns: 1fr 1fr; } }
+    .o-stem {
+      background: #fff; border-radius: 12px; padding: 12px;
+      border-top: 4px solid #10b981; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .o-stem b { font-size: 20px; color: #059669; display: block; line-height: 1; }
+    .o-stem small { font-weight: 700; color: #475569; display: block; margin: 4px 0 6px; }
+    .o-stem p { margin: 0; font-size: 12.5px; color: #334155; }
+    .o-t { border-top-color: #3b82f6; } .o-t b { color: #2563eb; }
+    .o-e { border-top-color: #f59e0b; } .o-e b { color: #d97706; }
+    .o-m { border-top-color: #8b5cf6; } .o-m b { color: #7c3aed; }
+
+    .canh {
+      background: #fefce8; border-left: 4px solid #eab308;
+      padding: 10px 14px; border-radius: 8px; font-size: 13.5px; margin-bottom: 16px;
+    }
+    .webapp-box {
+      background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 14px;
+      padding: 14px 18px; margin-bottom: 22px; font-size: 13.5px;
+    }
+    .webapp-box summary { font-weight: 700; color: #1e40af; cursor: pointer; }
+    .cot-sheet { background: #fff; padding: 8px 12px; border-radius: 8px; border: 1px dashed #60a5fa; }
+
+    h3 { color: #065f46; border-left: 4px solid #10b981; padding-left: 10px; margin-top: 24px; }
+    fieldset {
+      border: 1.5px solid #a7f3d0; border-radius: 16px;
+      padding: 18px 20px; margin-bottom: 18px; background: #ffffff;
+    }
+    legend {
+      background: linear-gradient(90deg, #059669, #0d9488);
+      color: #fff; font-weight: 700; font-size: 13.5px;
+      padding: 5px 14px; border-radius: 999px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+    .req { color: #dc2626; }
+    input[type="text"], input[type="tel"], input[type="date"], input[type="number"], select, textarea {
+      width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1;
+      border-radius: 10px; font-size: 14px; box-sizing: border-box;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: #059669; box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+    }
+    .pill-group { display: flex; gap: 12px; flex-wrap: wrap; }
+    .pill-item {
+      display: flex; align-items: center; gap: 8px;
+      background: #f8fafc; border: 1.5px solid #cbd5e1;
+      padding: 8px 16px; border-radius: 10px; cursor: pointer; font-weight: 600;
+    }
+    .pill-item:has(input:checked) { border-color: #059669; background: #ecfdf5; color: #065f46; }
+
+    /* Khung kết quả tính toán tự động */
+    .kq {
+      background: linear-gradient(135deg, #ecfdf5, #f0f9ff);
+      border: 1.5px solid #6ee7b7; border-radius: 16px;
+      padding: 16px 20px; margin-bottom: 18px;
+    }
+    .kq h4 { margin: 0 0 8px; color: #065f46; }
+    .bar-wrap { background: #e2e8f0; height: 14px; border-radius: 999px; overflow: hidden; margin: 10px 0; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #3b82f6); transition: width 0.3s; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13.5px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: center; }
+    th { background: #ecfdf5; color: #065f46; }
+    td input[type="number"] { width: 70px; padding: 5px; text-align: center; }
+
+    .actions { display: flex; gap: 12px; justify-content: flex-end; }
+    .btn-submit {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #fff; border: none; padding: 12px 26px; border-radius: 12px;
+      font-weight: 700; font-size: 15px; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.3);
+    }
+    .btn-reset {
+      background: #e2e8f0; color: #334155; border: none; padding: 12px 20px;
+      border-radius: 12px; font-weight: 600; font-size: 15px; cursor: pointer;
+    }
+    .ky { margin-top: 28px; display: flex; justify-content: flex-end; text-align: center; font-size: 14px; color: #475569; }
+    @media print { .thanh-cong-cu, .actions { display: none; } body.nhom4 { background: #fff; } .wrap { box-shadow: none; } }
+  </style>
+</head>
+<body class="nhom4">
+  <div class="thanh-cong-cu">
+    <a href="index.html">← Về trang lớp</a>
+    <button type="button" onclick="window.print()">🖨 In phiếu</button>
+  </div>
+  <div class="dau-in">Ngày in: <span id="ngayin"></span></div>
+
+  <!-- Nhóm 4: SỔ LIÊN LẠC SỐ – ĐƠN XIN NGHỈ HỌC TRỰC TUYẾN -->
+  <!-- Phiên bản 3 – Nâng cấp bảo mật phương thức POST, lưu dữ liệu trực tiếp vào Google Sheet qua Apps Script -->
+  <div class="wrap">
+    <div class="hero">
+      <span>SỔ LIÊN LẠC SỐ • PHIÊN BẢN 3 (METHOD="POST")</span>
+      <h2>ĐƠN XIN NGHỈ HỌC TRỰC TUYẾN</h2>
+      <p>Gửi dữ liệu bảo mật bằng POST • Đồng bộ tức thì về Google Sheet của Giáo viên chủ nhiệm</p>
+    </div>
+
+    <section class="cau-hoi-stem">
+      <span class="nhan-chq">❓ Câu hỏi STEM</span>
+      <p class="chq">Làm thế nào để xây dựng biểu mẫu Đơn xin nghỉ học trực tuyến bảo mật thông tin cá nhân (SĐT phụ huynh, lí do sức khỏe) khi truyền tải, đồng thời tự động lưu vào Google Sheet để GVCN quản lí chuyên cần?</p>
+      <div class="stem4">
+        <div class="o-stem o-s"><b>S</b><small>GDCD & Pháp luật</small><p>Bảo vệ dữ liệu cá nhân (SĐT phụ huynh, hồ sơ bệnh án) không bị lộ trên thanh địa chỉ URL.</p></div>
+        <div class="o-stem o-t"><b>T</b><small>Tin học 12 · POST & Apps Script</small><p>Dùng <code>method="post"</code> đóng gói dữ liệu ngầm và hàm <code>doPost(e)</code> ghi vào Google Sheet.</p></div>
+        <div class="o-stem o-e"><b>E</b><small>Kĩ thuật thiết kế</small><p>Quy trình 3 phiên bản: bản thô → chuẩn hóa thẻ HTML5 (GET) → bảo mật & lưu trữ đám mây (POST).</p></div>
+        <div class="o-stem o-m"><b>M</b><small>Toán 11 · Thống kê</small><p>Tính tổng số buổi nghỉ tích lũy so với ngưỡng 45 buổi/năm và thống kê tỉ lệ vắng mặt của lớp.</p></div>
+      </div>
+    </section>
+
+    <p class="canh">🔒 <b>Bảo mật & An toàn:</b> Khác với Phiên bản 2 (dùng <code>GET</code> làm lộ họ tên, SĐT lên thanh địa chỉ), Phiên bản 3 dùng <code>POST</code> để ẩn toàn bộ thông tin khỏi URL.</p>
+
+    <details class="webapp-box" open>
+      <summary>🛠 Kiến trúc sản phẩm: Biểu mẫu HTML POST + Google Apps Script</summary>
+      <ol>
+        <li><b>Biểu mẫu nhập liệu:</b> Kiểm tra định dạng SĐT 10 số, ràng buộc ngày kết thúc ≥ ngày bắt đầu, gộp buổi nghỉ.</li>
+        <li><b>Tính toán tự động (JavaScript):</b> Tự tính số ngày/buổi xin nghỉ và cảnh báo ngưỡng chuyên cần.</li>
+        <li><b>Truyền tải POST:</b> Đóng gói dữ liệu vào phần thân HTTP Request (Body), thanh địa chỉ URL hoàn toàn sạch.</li>
+        <li><b>Apps Script <code>doPost(e)</code>:</b> Tự động ghi nhận mốc thời gian và 8 trường thông tin vào Google Sheet.</li>
+      </ol>
+      <p class="cot-sheet"><b>Cột của Google Sheet:</b> Thời gian gửi | Họ tên HS | Lớp | Họ tên PH | SĐT PH | Từ ngày | Đến ngày | Buổi nghỉ | Lí do</p>
+    </details>
+
+    <h3>A. ĐƠN XIN NGHỈ HỌC (GỬI BẢO MẬT BẰNG POST)</h3>
+    <!-- LƯU Ý: Thay DAN_LINK_WEB_APP_CUA_BAN_VAO_DAY bằng URL Google Apps Script của bạn -->
+    <form action="DAN_LINK_WEB_APP_CUA_BAN_VAO_DAY" method="post" onsubmit="gopBuoiNghi()">
+      <fieldset>
+        <legend>1. Thông tin học sinh & Phụ huynh</legend>
+        <div class="grid-2">
+          <div class="field">
+            <label for="hoten_hs">Họ và tên học sinh <span class="req">*</span></label>
+            <input type="text" id="hoten_hs" name="hoten_hs" placeholder="Ví dụ: Nguyễn Văn A" required>
+          </div>
+          <div class="field">
+            <label for="lop">Lớp <span class="req">*</span></label>
+            <select id="lop" name="lop" required>
+              <option value="">-- Chọn lớp --</option>
+              <option value="12A1">12A1</option>
+              <option value="12A2">12A2</option>
+              <option value="12A3">12A3</option>
+              <option value="12A4">12A4</option>
+              <option value="12A5">12A5</option>
+              <option value="12A6">12A6</option>
+              <option value="12A7">12A7</option>
+              <option value="12A8" selected>12A8</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="hoten_ph">Họ và tên phụ huynh <span class="req">*</span></label>
+            <input type="text" id="hoten_ph" name="hoten_ph" placeholder="Ví dụ: Nguyễn Văn B" required>
+          </div>
+          <div class="field">
+            <label for="sdt_ph">Số điện thoại phụ huynh <span class="req">*</span></label>
+            <input type="tel" id="sdt_ph" name="sdt_ph" pattern="0[0-9]{9}" placeholder="10 chữ số (VD: 0901234567)" required>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Nội dung xin nghỉ phép</legend>
+        <div class="grid-2">
+          <div class="field">
+            <label for="tu_ngay">Nghỉ từ ngày <span class="req">*</span></label>
+            <input type="date" id="tu_ngay" name="tu_ngay" required>
+          </div>
+          <div class="field">
+            <label for="den_ngay">Đến hết ngày <span class="req">*</span></label>
+            <input type="date" id="den_ngay" name="den_ngay" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Buổi nghỉ <span class="req">*</span></label>
+          <div class="pill-group">
+            <label class="pill-item"><input type="checkbox" class="buoi-cb" value="Sáng" checked> ☀️ Buổi Sáng</label>
+            <label class="pill-item"><input type="checkbox" class="buoi-cb" value="Chiều"> 🌤️ Buổi Chiều</label>
+          </div>
+          <input type="hidden" id="buoi_nghi" name="buoi_nghi">
+        </div>
+
+        <div class="field">
+          <label for="li_do">Lí do xin nghỉ <span class="req">*</span></label>
+          <textarea id="li_do" name="li_do" rows="3" placeholder="Trình bày rõ lí do xin nghỉ..." required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="minh_chung">Minh chứng đính kèm (Đơn thuốc, giấy xác nhận y tế...)</label>
+          <input type="file" id="minh_chung" name="minh_chung" accept="image/*,.pdf">
+        </div>
+      </fieldset>
+
+      <div class="kq">
+        <h4>📊 TÍNH TOÁN TỰ ĐỘNG THỜI GIAN NGHỈ</h4>
+        <div id="kq-nghi">Chọn ngày bắt đầu và ngày kết thúc để hệ thống tự tính số ngày nghỉ.</div>
+        <div class="bar-wrap"><div class="bar-fill" id="thanh-nghi" style="width: 0%"></div></div>
+      </div>
+
+      <div class="actions">
+        <button type="reset" class="btn-reset">Nhập lại</button>
+        <button type="submit" class="btn-submit">🚀 Gửi đơn bảo mật (POST)</button>
+      </div>
+    </form>
+
+    <h3>B. THỐNG KÊ CHUYÊN CẦN CỦA LỚP TRONG THÁNG (Toán 11)</h3>
+    <fieldset>
+      <legend>Phân bố lí do nghỉ học của lớp (43 học sinh)</legend>
+      <table>
+        <tr><th>Nhóm lí do nghỉ</th><th>Số lượt (Tần số nᵢ)</th><th>Tỉ lệ (%)</th></tr>
+        <tr><td>Ốm đau / Khám bệnh</td><td><input type="number" id="r0" min="0" value="8"></td><td id="p0"></td></tr>
+        <tr><td>Việc gia đình có phép</td><td><input type="number" id="r1" min="0" value="4"></td><td id="p1"></td></tr>
+        <tr><td>Tham gia thi / Hoạt động trường</td><td><input type="number" id="r2" min="0" value="3"></td><td id="p2"></td></tr>
+        <tr><td>Lí do khác</td><td><input type="number" id="r3" min="0" value="1"></td><td id="p3"></td></tr>
+      </table>
+      <p id="tong-ket-lop" style="font-weight:700; color:#065f46; margin-top:10px;"></p>
+    </fieldset>
+
+    <div class="ky"><div>Giáo viên chủ nhiệm xác nhận<br><br><br>…………………………</div></div>
+  </div>
+
+  <script>
+    const tuNgay = document.getElementById("tu_ngay");
+    const denNgay = document.getElementById("den_ngay");
+
+    function tinhNgayNghi() {
+      if (!tuNgay.value || !denNgay.value) return;
+      denNgay.min = tuNgay.value;
+      const d1 = new Date(tuNgay.value);
+      const d2 = new Date(denNgay.value);
+      const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
+      const soBuoiMoiNgay = document.querySelectorAll(".buoi-cb:checked").length || 1;
+      if (diff > 0) {
+        const tongBuoi = diff * soBuoiMoiNgay;
+        const pct = Math.min((tongBuoi / 45) * 100, 100);
+        document.getElementById("thanh-nghi").style.width = pct + "%";
+        document.getElementById("kq-nghi").innerHTML =
+          `Thời gian xin nghỉ: <b>${diff} ngày</b> (tương đương <b>${tongBuoi} buổi</b> / giới hạn tối đa 45 buổi cả năm).` +
+          (diff >= 3 ? ` <span style="color:#dc2626;font-weight:700;">⚠ Nghỉ từ 3 ngày trở lên bắt buộc đính kèm minh chứng!</span>` : "");
+      } else {
+        document.getElementById("kq-nghi").innerHTML = `<span style="color:#dc2626;">Ngày kết thúc không được trước ngày bắt đầu!</span>`;
+      }
+    }
+
+    tuNgay.addEventListener("change", tinhNgayNghi);
+    denNgay.addEventListener("change", tinhNgayNghi);
+    document.querySelectorAll(".buoi-cb").forEach(cb => cb.addEventListener("change", tinhNgayNghi));
+
+    function gopBuoiNghi() {
+      const checked = Array.from(document.querySelectorAll(".buoi-cb:checked")).map(cb => cb.value);
+      document.getElementById("buoi_nghi").value = checked.join(", ");
+    }
+
+    function tinhThongKe() {
+      let tong = 0;
+      const vals = [0, 1, 2, 3].map(i => {
+        const v = Math.max(0, parseInt(document.getElementById("r" + i).value) || 0);
+        tong += v;
+        return v;
+      });
+      vals.forEach((v, i) => {
+        document.getElementById("p" + i).textContent = tong > 0 ? ((v / tong) * 100).toFixed(1) + "%" : "0%";
+      });
+      document.getElementById("tong-ket-lop").textContent = `Tổng số lượt nghỉ trong tháng: ${tong} lượt.`;
+    }
+    [0, 1, 2, 3].forEach(i => document.getElementById("r" + i).addEventListener("input", tinhThongKe));
+    tinhThongKe();
+
+    document.getElementById("ngayin").textContent = new Date().toLocaleDateString("vi-VN");
+    window.addEventListener("beforeprint", function () { document.querySelectorAll("details").forEach(function (d) { d.open = true; }); });
+    if (/[?&]print=1/.test(location.search)) window.addEventListener("load", function () { setTimeout(function () { window.print(); }, 500); });
+  </script>
+  <script src="luu-tru.js?v=16"></script>
+  <script src="goi-y-ai.js?v=16"></script>
+</body>
+</html>
